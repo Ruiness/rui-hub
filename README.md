@@ -15,22 +15,28 @@ assets/         → favicon and placeholder images
 
 Open **`app.js`**. The `CONFIG` block at the top holds everything you normally change:
 
-1. **Email** — change `email: "hello@example.com"` to your real address.
-2. **Socials** — Discord is first. Replace `handle` and `url` for each platform. Remove a block if you do not use that platform.
+1. **Email** — paste your real address in `email: ""`. While it is empty, the footer shows "Email coming soon".
+2. **Socials** — Discord is first. For each platform, update `handle` and paste your link in `url`.
+   - A card only becomes clickable when `url` starts with `https://`.
+   - While `url` is empty, the card shows "Coming soon" and is not a link.
+   - Delete a whole block if you do not use that platform.
 3. **Projects** — copy one `{ ... }` block, paste it in the list, and change the values:
    - `title`, `description`
    - `tools` — a list of tools, like `["HTML", "CSS", "JavaScript"]`
    - `link` — the live site or repo link. Leave it `""` to show "Link coming soon".
-   - `linkLabel` — the text on the link, like "View project" or "Play"
+   - `linkLabel` — the text on the link, like "View project" or "View code"
    - `image` — path to a screenshot in `assets/img/`, like `"assets/img/my-app.png"`. Leave it `""` to show a colored emoji placeholder instead.
+   - `imageAlt` — a short description of the image for screen readers
    - `emoji` — shown when there is no image
-4. **Games** — the same card format as projects. Add a block to the `games` list. While the list is empty, the site shows a friendly "No games yet" note.
+   - `sample: true` — adds a small "Sample" tag. Delete this line when you replace the sample with real work.
+4. **Games** — the same card format as projects, plus an optional `status` (for example `"In progress"`). Add a block to the `games` list. While the list is empty, the site shows a "No games here yet" note.
 5. **Portfolio** — a more detailed case study per item:
    - `title`, `year`, `role`, `summary`
    - `what` — what it is
    - `did` — what you did
    - `builtWith` — list of tools
-   - `link`, `linkLabel`, `image`, `emoji`
+   - `link`, `linkLabel`, `image`, `imageAlt`, `emoji`
+   - `sample: true` — adds the "Sample" tag
 
 Keep the commas between blocks. You only need to edit between the big comment lines at the top of `app.js`.
 

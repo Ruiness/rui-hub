@@ -70,6 +70,19 @@ img {
   height: auto;
 }
 
+/* Text for screen readers only (hidden on screen). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -224,6 +237,7 @@ a {
   line-height: 1.15;
   letter-spacing: -0.03em;
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .section-sub {
@@ -273,6 +287,7 @@ a {
   letter-spacing: -0.045em;
   font-weight: 850;
   margin-bottom: 18px;
+  text-wrap: balance;
 }
 
 .grad-text {
@@ -340,10 +355,16 @@ a {
 
 .btn.is-muted,
 .card-link.is-muted {
-  opacity: 0.55;
+  opacity: 0.6;
   cursor: default;
   box-shadow: none;
   transform: none;
+}
+
+.btn.is-muted:hover,
+.btn.is-muted:active {
+  transform: none;
+  box-shadow: none;
 }
 
 .hero-stats {
@@ -520,6 +541,34 @@ a {
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.32);
 }
 
+/* Socials without a link yet: no lift, no arrow. */
+.social-card.is-pending:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+  background: var(--card);
+}
+
+.social-card.is-pending.is-primary:hover {
+  border-color: rgba(139, 108, 255, 0.55);
+  background: linear-gradient(135deg, rgba(139, 108, 255, 0.2), rgba(77, 196, 255, 0.08));
+}
+
+/* Small "Coming soon" pill used on pending socials and empty states. */
+.soon-pill {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .social-card.is-primary {
   border-color: rgba(139, 108, 255, 0.55);
   background: linear-gradient(135deg, rgba(139, 108, 255, 0.2), rgba(77, 196, 255, 0.08));
@@ -604,6 +653,7 @@ a {
 }
 
 .card-media {
+  display: block;
   aspect-ratio: 16 / 10;
   background: #12141f;
   overflow: hidden;
@@ -628,6 +678,7 @@ a {
   place-items: center;
   width: 100%;
   height: 100%;
+  overflow: hidden;
   background:
     radial-gradient(240px 140px at 20% 15%, rgba(139, 108, 255, 0.55), transparent 70%),
     radial-gradient(220px 150px at 85% 90%, rgba(62, 230, 176, 0.4), transparent 70%),
@@ -688,6 +739,44 @@ a {
   color: #7ff2cf;
 }
 
+.card-link.is-muted {
+  color: var(--muted);
+}
+
+.card-link.is-muted:hover {
+  gap: 7px;
+  color: var(--muted);
+}
+
+/* Small tags above a card title: "Sample" and optional game status. */
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-sample {
+  border: 1px dashed rgba(255, 191, 90, 0.6);
+  background: rgba(255, 191, 90, 0.12);
+  color: var(--amber);
+}
+
+.badge-status {
+  border: 1px solid rgba(62, 230, 176, 0.4);
+  background: rgba(62, 230, 176, 0.12);
+  color: var(--mint);
+}
+
 .card-link .icon-arrow {
   width: 17px;
   height: 17px;
@@ -725,6 +814,14 @@ a {
 
 .empty-state h3 {
   font-size: 1.1rem;
+  text-wrap: balance;
+}
+
+.empty-state .soon-pill {
+  margin-bottom: 2px;
+  max-width: none;
+  font-size: 0.7rem;
+  line-height: 1.6;
 }
 
 .empty-state p {
@@ -755,11 +852,16 @@ a {
 }
 
 .case-media {
+  display: block;
   aspect-ratio: 16 / 11;
   min-height: 100%;
   background: #12141f;
   border-right: 1px solid var(--line);
   overflow: hidden;
+}
+
+.case-body .card-badges {
+  margin-bottom: -4px;
 }
 
 .case-body {
@@ -797,6 +899,7 @@ a {
   line-height: 1.2;
   letter-spacing: -0.025em;
   font-weight: 750;
+  text-wrap: balance;
 }
 
 .case-summary {
@@ -856,6 +959,10 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+.footer-socials[hidden] {
+  display: none;
 }
 
 .footer-link {
@@ -942,7 +1049,7 @@ a {
 
   .hero-card {
     width: min(100%, 340px);
-    margin-top: 6px;
+    margin: 14px auto;
   }
 
   .chip-1 { left: -8px; }
@@ -990,6 +1097,20 @@ a {
     grid-column: auto;
   }
 
+  /* On phones, chips sit on the card edges so they never cover the text. */
+  .float-chip {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
+
+  .chip-1 { left: 8px; top: -13px; }
+  .chip-2 { right: 8px; bottom: -13px; }
+
+  .social-card.is-pending .soon-pill {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
   .hero-stats {
     gap: 12px;
   }
@@ -1002,14 +1123,6 @@ a {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-
-  .float-chip {
-    font-size: 0.72rem;
-    padding: 6px 10px;
-  }
-
-  .chip-1 { left: -4px; top: 10px; }
-  .chip-2 { right: -4px; bottom: 14px; }
 
   .btn {
     padding: 11px 18px;
