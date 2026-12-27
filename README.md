@@ -1,0 +1,56 @@
+# Rui Hub
+
+My personal home on the web: socials, projects, games, and a small portfolio — all on one scrolling page.
+
+This is a plain static site. No build step. No server. Just HTML, CSS, and JavaScript.
+
+```
+index.html      → the page structure (sections and text)
+styles.css      → colors and look
+app.js          → ALL links, projects, games, and portfolio items (edit this!)
+assets/         → favicon and placeholder images
+```
+
+## How to edit the site
+
+Open **`app.js`**. The `CONFIG` block at the top holds everything you normally change:
+
+1. **Email** — change `email: "hello@example.com"` to your real address.
+2. **Socials** — Discord is first. Replace `handle` and `url` for each platform. Remove a block if you do not use that platform.
+3. **Projects** — copy one `{ ... }` block, paste it in the list, and change the values:
+   - `title`, `description`
+   - `tools` — a list of tools, like `["HTML", "CSS", "JavaScript"]`
+   - `link` — the live site or repo link. Leave it `""` to show "Link coming soon".
+   - `linkLabel` — the text on the link, like "View project" or "Play"
+   - `image` — path to a screenshot in `assets/img/`, like `"assets/img/my-app.png"`. Leave it `""` to show a colored emoji placeholder instead.
+   - `emoji` — shown when there is no image
+4. **Games** — the same card format as projects. Add a block to the `games` list. While the list is empty, the site shows a friendly "No games yet" note.
+5. **Portfolio** — a more detailed case study per item:
+   - `title`, `year`, `role`, `summary`
+   - `what` — what it is
+   - `did` — what you did
+   - `builtWith` — list of tools
+   - `link`, `linkLabel`, `image`, `emoji`
+
+Keep the commas between blocks. You only need to edit between the big comment lines at the top of `app.js`.
+
+The intro text (your name and tagline) is plain text in `index.html`. Colors are at the top of `styles.css` in `:root`.
+
+## Preview on your own PC
+
+Double-click `index.html` to open it in a browser. That is it.
+
+## Publish with Vercel (plain static site, no config)
+
+1. Go to <https://vercel.com> and sign in with GitHub.
+2. Click **Add New… → Project**.
+3. Find **`Ruiness/rui-hub`** and click **Import**.
+4. Leave every setting at the default (Framework Preset: **Other**, no build command, no output directory).
+5. Click **Deploy**.
+6. After about 30 seconds, Vercel gives you a public link like `rui-hub.vercel.app`.
+
+Every time you push a change to the `main` branch on GitHub, Vercel publishes it again automatically.
+
+## License
+
+The code is yours to use and share.

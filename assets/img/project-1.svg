@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder screenshot: violet web page">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1440"/>
+      <stop offset="1" stop-color="#0b0f2c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b6cff"/>
+      <stop offset="1" stop-color="#4dc4ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#8b6cff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#8b6cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="640" cy="80" r="240" fill="url(#glow)"/>
+  <circle cx="110" cy="450" r="200" fill="url(#glow)" opacity=".45"/>
+  <rect x="110" y="95" width="580" height="330" rx="22" fill="#0d1024" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="142" cy="127" r="7" fill="#ff6b8b"/>
+  <circle cx="166" cy="127" r="7" fill="#ffbf5a"/>
+  <circle cx="190" cy="127" r="7" fill="#3ee6b0"/>
+  <rect x="150" y="170" width="230" height="22" rx="11" fill="url(#accent)"/>
+  <rect x="150" y="208" width="170" height="14" rx="7" fill="#ffffff" fill-opacity=".3"/>
+  <rect x="150" y="232" width="210" height="14" rx="7" fill="#ffffff" fill-opacity=".16"/>
+  <rect x="150" y="290" width="126" height="42" rx="21" fill="url(#accent)"/>
+  <rect x="150" y="362" width="150" height="38" rx="13" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="316" y="362" width="150" height="38" rx="13" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="482" y="362" width="150" height="38" rx="13" fill="#ffffff" fill-opacity=".08"/>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder screenshot: mint dashboard">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#072a2c"/>
+      <stop offset="1" stop-color="#0a1526"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ee6b0"/>
+      <stop offset="1" stop-color="#4dc4ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3ee6b0" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#3ee6b0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="150" cy="90" r="220" fill="url(#glow)"/>
+  <circle cx="700" cy="430" r="220" fill="url(#glow)" opacity=".4"/>
+  <rect x="110" y="95" width="580" height="330" rx="22" fill="#0a1822" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <rect x="140" y="125" width="120" height="14" rx="7" fill="#ffffff" fill-opacity=".3"/>
+  <rect x="140" y="165" width="165" height="105" rx="16" fill="url(#accent)" fill-opacity=".9"/>
+  <rect x="320" y="165" width="165" height="105" rx="16" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="500" y="165" width="160" height="105" rx="16" fill="#ffffff" fill-opacity=".08"/>
+  <circle cx="387" cy="200" r="22" fill="#ffffff" fill-opacity=".18"/>
+  <path d="M378 200l7 8 14-16" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="140" y="295" width="520" height="14" rx="7" fill="#ffffff" fill-opacity=".16"/>
+  <rect x="140" y="322" width="440" height="14" rx="7" fill="#ffffff" fill-opacity=".1"/>
+  <rect x="140" y="362" width="130" height="38" rx="19" fill="url(#accent)"/>
+  <rect x="286" y="362" width="130" height="38" rx="19" fill="#ffffff" fill-opacity=".08"/>
+</svg>

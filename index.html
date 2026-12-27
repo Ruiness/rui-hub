@@ -1,1 +1,151 @@
-PLACEHOLDER
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rui — Builder from the Philippines</title>
+  <meta name="description" content="Rui's home on the web. Web apps, games, and open source projects built in the Philippines.">
+  <meta name="theme-color" content="#0a0b10">
+  <meta property="og:title" content="Rui — Builder from the Philippines">
+  <meta property="og:description" content="Web apps, games, and open source projects. One page for everything I make.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+
+  <!-- ===== Top bar: brand + section nav ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#intro" aria-label="Rui — back to top">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span class="brand-name">Rui</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#intro">Intro</a>
+        <a href="#socials">Socials</a>
+        <a href="#projects">Projects</a>
+        <a href="#games">Games</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== 1. INTRO ===== -->
+    <section id="intro" class="section hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Builder · Philippines 🇵🇭</p>
+          <h1 class="hero-title">Hi, I'm <span class="grad-text">Rui</span>.</h1>
+          <p class="hero-tagline">
+            I build web apps, games, and open source things — one project at a time.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">See what I make</a>
+            <a class="btn btn-ghost" href="#contact">Say hi</a>
+          </div>
+          <ul class="hero-stats" aria-label="What I do">
+            <li><strong>Web apps</strong><span>useful tools for the browser</span></li>
+            <li><strong>Games</strong><span>small, playful ideas</span></li>
+            <li><strong>Open source</strong><span>things I share freely</span></li>
+          </ul>
+        </div>
+
+        <!-- Decorative profile card -->
+        <div class="hero-card" aria-hidden="true">
+          <div class="hero-card-glow"></div>
+          <div class="hero-avatar">R</div>
+          <div class="hero-card-lines">
+            <span class="line line-1"></span>
+            <span class="line line-2"></span>
+          </div>
+          <div class="hero-status">
+            <span class="pulse"></span> Building something new
+          </div>
+          <span class="float-chip chip-1">⚡ HTML · CSS · JS</span>
+          <span class="float-chip chip-2">🎮 Game dev</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. SOCIALS ===== -->
+    <section id="socials" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">01 — Socials</p>
+          <h2>Find me online</h2>
+          <p class="section-sub">Discord is the best place to catch me. The rest are listed here too.</p>
+        </div>
+        <!-- Cards are built from CONFIG.socials in app.js -->
+        <div id="socials-grid" class="socials-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. PROJECTS ===== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">02 — Projects</p>
+          <h2>Things I've built</h2>
+          <p class="section-sub">Web apps and experiments. This grid grows every time I finish something new.</p>
+        </div>
+        <!-- Cards are built from CONFIG.projects in app.js -->
+        <div id="projects-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 4. GAMES ===== -->
+    <section id="games" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">03 — Games</p>
+          <h2>Games I'm making</h2>
+          <p class="section-sub">Small games, big ideas. Anything I ship will show up here.</p>
+        </div>
+        <!-- Cards are built from CONFIG.games in app.js. If the list is empty, a friendly note shows instead. -->
+        <div id="games-grid" class="card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== 5. PORTFOLIO ===== -->
+    <section id="portfolio" class="section">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="kicker">04 — Portfolio</p>
+          <h2>My best work</h2>
+          <p class="section-sub">A closer look at the projects I'm proud of: what they are, what I did, and what they're built with.</p>
+        </div>
+        <!-- Case studies are built from CONFIG.portfolio in app.js -->
+        <div id="portfolio-list" class="case-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== 6. CONTACT / FOOTER ===== -->
+  <footer id="contact" class="section footer">
+    <div class="container">
+      <div class="footer-card" data-reveal>
+        <p class="kicker">05 — Contact</p>
+        <h2>Let's build something together.</h2>
+        <p class="section-sub">Want to talk about a project, a game, or just say hello? My inbox is open.</p>
+        <!-- Email button and social buttons are built from CONFIG in app.js -->
+        <div id="contact-email" class="contact-email"></div>
+        <div id="footer-socials" class="footer-socials" aria-label="Social links"></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Rui · Built in the Philippines 🇵🇭</p>
+        <a href="#intro" class="back-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Please turn on JavaScript to see my socials, projects, and games.</p>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

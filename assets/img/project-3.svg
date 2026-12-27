@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Placeholder screenshot: warm menu screen">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a1a22"/>
+      <stop offset="1" stop-color="#141026"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffbf5a"/>
+      <stop offset="1" stop-color="#ff7ac6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffbf5a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffbf5a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="660" cy="110" r="220" fill="url(#glow)"/>
+  <circle cx="100" cy="450" r="210" fill="url(#glow)" opacity=".35"/>
+  <rect x="110" y="95" width="580" height="330" rx="22" fill="#16101f" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
+  <circle cx="180" cy="185" r="42" fill="url(#accent)"/>
+  <circle cx="180" cy="185" r="42" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="6"/>
+  <rect x="250" y="152" width="250" height="22" rx="11" fill="#ffffff" fill-opacity=".85"/>
+  <rect x="250" y="190" width="180" height="14" rx="7" fill="#ffffff" fill-opacity=".22"/>
+  <rect x="250" y="214" width="210" height="14" rx="7" fill="#ffffff" fill-opacity=".14"/>
+  <rect x="150" y="270" width="120" height="40" rx="12" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="290" y="270" width="120" height="40" rx="12" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="430" y="270" width="120" height="40" rx="12" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="570" y="270" width="80" height="40" rx="12" fill="url(#accent)"/>
+  <rect x="150" y="345" width="500" height="14" rx="7" fill="#ffffff" fill-opacity=".12"/>
+  <rect x="150" y="372" width="360" height="14" rx="7" fill="#ffffff" fill-opacity=".08"/>
+</svg>
