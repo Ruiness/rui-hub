@@ -8,23 +8,31 @@
      4. games      → cards in the Games section
      5. portfolio  → case studies in the Portfolio section
 
-   To add a project or game: copy one block, paste it at the end of the list,
-   and change the values. Keep the commas between blocks.
-   Images go in assets/img/ — put the file there and write its path in
-   "image", for example: "assets/img/my-app.png".
-   If "image" is empty (""), a colored placeholder with an emoji shows instead.
+   HOW PLACEHOLDERS WORK
+   - A link is shown as clickable only when it is a real address (https://...).
+     Leave a link empty ("") and the card shows "Coming soon" instead.
+   - Add `sample: true` to a card to show a small "Sample" tag on it.
+     Delete that line when you replace the sample with real work.
+   - To add a project or game: copy one block, paste it at the end of the list,
+     and change the values. Keep the commas between blocks.
+   - Images go in assets/img/. Write the path in "image", for example
+     "assets/img/my-app.png". Leave "image" empty ("") and a colored
+     placeholder with your emoji shows instead.
    ========================================================================== */
 
 const CONFIG = {
   /* ---------- Contact ---------- */
-  email: "hello@example.com", // TODO: replace with your real email
+  // TODO: paste your real email, for example "rui@example.com".
+  // While it is empty, the footer shows "Email coming soon".
+  email: "",
 
   /* ---------- Socials (shown in this order; Discord first) ---------- */
+  // Fill in "url" to make a card clickable. Update "handle" to match.
   socials: [
     {
       name: "Discord",
-      handle: "your-discord-username", // TODO: your Discord username
-      url: "https://discord.com/users/your-discord-id", // TODO: your Discord profile or server invite link
+      handle: "Add your Discord username", // TODO
+      url: "", // TODO: profile link (https://discord.com/users/...) or server invite
       icon: "discord",
       primary: true, // true = highlighted as the main card
     },
@@ -36,25 +44,25 @@ const CONFIG = {
     },
     {
       name: "X (Twitter)",
-      handle: "@your-handle", // TODO
-      url: "https://x.com/your-handle", // TODO
+      handle: "Add your handle", // TODO
+      url: "", // TODO: https://x.com/your-handle
       icon: "x",
     },
     {
       name: "Instagram",
-      handle: "@your-handle", // TODO
-      url: "https://instagram.com/your-handle", // TODO
+      handle: "Add your handle", // TODO
+      url: "", // TODO: https://instagram.com/your-handle
       icon: "instagram",
     },
     {
       name: "YouTube",
-      handle: "@your-handle", // TODO
-      url: "https://youtube.com/@your-handle", // TODO
+      handle: "Add your channel", // TODO
+      url: "", // TODO: https://youtube.com/@your-handle
       icon: "youtube",
     },
   ],
 
-  /* ---------- Projects (sample cards — replace with your real work) ---------- */
+  /* ---------- Projects ---------- */
   projects: [
     {
       title: "Rui Hub",
@@ -64,36 +72,53 @@ const CONFIG = {
       link: "https://github.com/Ruiness/rui-hub",
       linkLabel: "View code",
       image: "assets/img/project-1.svg",
+      imageAlt: "Preview of the Rui Hub home page",
       emoji: "🌐",
     },
     {
-      title: "Study Buddy", // sample card — replace with a real project
+      // SAMPLE CARD — replace with a real project, then remove the "sample" line.
+      title: "Study Buddy",
+      sample: true,
       description:
         "A simple study timer and task list that helps me keep track of school work without distractions.",
       tools: ["JavaScript", "LocalStorage"],
-      link: "https://github.com/Ruiness", // TODO: link to the project
+      link: "", // TODO: paste the live site or repo link
       linkLabel: "View project",
       image: "assets/img/project-2.svg",
+      imageAlt: "Sample preview of a study dashboard",
       emoji: "📚",
     },
     {
-      title: "Weather Cards", // sample card — replace with a real project
+      // SAMPLE CARD — replace with a real project, then remove the "sample" line.
+      title: "Weather Cards",
+      sample: true,
       description:
         "A small weather page that shows the forecast for towns in the Philippines in a clean, readable card.",
       tools: ["HTML", "CSS", "Weather API"],
-      link: "https://github.com/Ruiness", // TODO: link to the project
+      link: "", // TODO: paste the live site or repo link
       linkLabel: "View project",
       image: "assets/img/project-3.svg",
+      imageAlt: "Sample preview of a weather card screen",
       emoji: "⛅",
     },
   ],
 
-  /* ---------- Games (empty right now, so a friendly note shows instead) ---------- */
-  // To add a game, copy a project block from above and change the details:
-  // { title: "", description: "", tools: [""], link: "", linkLabel: "Play", image: "", emoji: "🎮" }
+  /* ---------- Games ---------- */
+  // Empty right now, so the Games section shows a "No games here yet" note.
+  // To add a game, copy a project block above and paste it here, for example:
+  // {
+  //   title: "My First Game",
+  //   status: "In progress",        // optional small tag on the card
+  //   description: "A short line about the game.",
+  //   tools: ["JavaScript", "Canvas"],
+  //   link: "https://your-game-link.example",
+  //   linkLabel: "Play",
+  //   image: "",
+  //   emoji: "🎮",
+  // },
   games: [],
 
-  /* ---------- Portfolio (case-study style; replace the sample with real work) ---------- */
+  /* ---------- Portfolio (case-study style) ---------- */
   portfolio: [
     {
       title: "Rui Hub — Personal Web Hub",
@@ -106,19 +131,23 @@ const CONFIG = {
       link: "https://github.com/Ruiness/rui-hub",
       linkLabel: "View code",
       image: "assets/img/project-1.svg",
+      imageAlt: "Preview of the Rui Hub home page",
       emoji: "🌐",
     },
     {
-      title: "Your Next Big Project", // sample case study — replace with real work
+      // SAMPLE CASE STUDY — replace with a real project, then remove the "sample" line.
+      title: "Your Next Big Project",
+      sample: true,
       year: "2026",
       role: "Solo builder",
       summary: "A short one-line summary of the project and why it matters.",
       what: "What is it? Describe the product or idea in one or two simple sentences.",
       did: "What did you do? Say what you designed, coded, tested, or learned.",
       builtWith: ["Your tools", "Your languages"],
-      link: "", // leave empty to show "Link coming soon"
+      link: "", // TODO: paste the live site or repo link (empty = "Coming soon")
       linkLabel: "View project",
       image: "assets/img/project-2.svg",
+      imageAlt: "Sample preview of a project dashboard",
       emoji: "✨",
     },
   ],
@@ -149,8 +178,16 @@ const ICONS = {
 const ARROW =
   '<svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+// Text for screen readers, telling them a link opens a new tab.
+const NEW_TAB = '<span class="sr-only"> (opens in a new tab)</span>';
+
 /* ---------- Helpers ---------- */
 const $ = (selector) => document.querySelector(selector);
+
+// Turn any value into clean, trimmed text.
+function clean(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 // Escape text so user-entered content can never break the HTML.
 function esc(value) {
@@ -162,83 +199,140 @@ function esc(value) {
     .replace(/'/g, "&#39;");
 }
 
+// True when a value is a real web link (or mailto link).
+function isLink(url) {
+  return /^(https?:\/\/|mailto:)/i.test(clean(url));
+}
+
+// True when a value is a usable plain email address.
+function isEmail(value) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(value));
+}
+
 function svgIcon(name) {
   const path = ICONS[name] || ICONS.link;
   return `<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${path}</svg>`;
 }
 
-// Returns true when a link is real (not empty and not just "#").
-function hasLink(url) {
-  return typeof url === "string" && url.trim() !== "" && url.trim() !== "#";
+// Attributes for links that open in a new browser tab.
+function newTabAttrs(url) {
+  return clean(url).toLowerCase().startsWith("mailto:")
+    ? ""
+    : 'target="_blank" rel="noopener noreferrer"';
 }
 
 /* ---------- Media area shared by project, game, and portfolio cards ---------- */
-function mediaHTML(item, title) {
-  if (hasLink(item.image)) {
-    return `<img src="${esc(item.image)}" alt="Screenshot of ${esc(title)}" loading="lazy" width="800" height="500">`;
+function mediaHTML(item) {
+  const title = clean(item.title) || "Untitled";
+  const alt = clean(item.imageAlt) || `Preview image for ${title}`;
+  if (clean(item.image)) {
+    return `<img src="${esc(clean(item.image))}" alt="${esc(alt)}" loading="lazy" decoding="async" width="800" height="500">`;
   }
   // No image set: show a colorful placeholder with an emoji.
-  return `<div class="media-fallback" aria-hidden="true"><span>${esc(item.emoji || "🛠️")}</span></div>`;
+  return `<div class="media-fallback" role="img" aria-label="${esc(alt)}"><span aria-hidden="true">${esc(clean(item.emoji) || "🛠️")}</span></div>`;
+}
+
+// Small tags shown above a card title: "Sample" for placeholder content,
+// plus the optional "status" (for example "In progress" on a game).
+function badgesHTML(item) {
+  const badges = [];
+  if (item.sample === true) {
+    badges.push('<span class="badge badge-sample" title="Sample content — replace it in app.js">Sample</span>');
+  }
+  if (clean(item.status)) {
+    badges.push(`<span class="badge badge-status">${esc(clean(item.status))}</span>`);
+  }
+  return badges.length ? `<p class="card-badges">${badges.join("")}</p>` : "";
 }
 
 /* ---------- 2. Socials ---------- */
+function socialCardHTML(social) {
+  const name = clean(social.name) || "Link";
+  const handle = clean(social.handle);
+  const url = clean(social.url);
+  const isPrimary = social.primary === true;
+  const classes = `social-card${isPrimary ? " is-primary" : ""}`;
+
+  const inner = `
+          <span class="social-icon">${svgIcon(clean(social.icon))}</span>
+          <span class="social-text">
+            <span class="social-name">${esc(name)}</span>
+            ${handle ? `<span class="social-handle">${esc(handle)}</span>` : ""}
+          </span>`;
+
+  // Real link → clickable card. Empty link → unclickable card marked "Coming soon".
+  if (isLink(url)) {
+    return `
+        <a class="${classes}" href="${esc(url)}" ${newTabAttrs(url)} aria-label="${esc(name)}: ${esc(handle || url)}${url.toLowerCase().startsWith("mailto:") ? "" : " (opens in a new tab)"}">
+          ${inner}
+          ${ARROW}
+        </a>`;
+  }
+  return `
+        <div class="${classes} is-pending">
+          ${inner}
+          <span class="soon-pill">Coming soon</span>
+        </div>`;
+}
+
 function renderSocials() {
   const grid = $("#socials-grid");
   const footer = $("#footer-socials");
   if (!grid) return;
 
-  grid.innerHTML = CONFIG.socials
-    .map((social) => {
-      const url = hasLink(social.url) ? social.url : "#";
-      const external = url !== "#";
-      return `
-        <a class="social-card${social.primary ? " is-primary" : ""}"
-           href="${esc(url)}"
-           ${external ? 'target="_blank" rel="noopener noreferrer"' : ""}
-           aria-label="${esc(social.name)}: ${esc(social.handle)}">
-          <span class="social-icon">${svgIcon(social.icon)}</span>
-          <span class="social-text">
-            <span class="social-name">${esc(social.name)}</span>
-            <span class="social-handle">${esc(social.handle)}</span>
-          </span>
-          ${ARROW}
-        </a>`;
-    })
-    .join("");
+  const socials = Array.isArray(CONFIG.socials) ? CONFIG.socials : [];
 
-  // Footer: compact round buttons + email button are added by renderContact().
+  grid.innerHTML = socials.map(socialCardHTML).join("");
+
+  // Footer: small round buttons, only for socials with a real link.
   if (footer) {
-    footer.innerHTML = CONFIG.socials
+    const linked = socials.filter((social) => isLink(social.url));
+    footer.innerHTML = linked
       .map((social) => {
-        const url = hasLink(social.url) ? social.url : "#";
+        const name = clean(social.name) || "Link";
         return `
-          <a class="footer-link" href="${esc(url)}" ${url !== "#" ? 'target="_blank" rel="noopener noreferrer"' : ""} aria-label="${esc(social.name)}" title="${esc(social.name)}">
-            ${svgIcon(social.icon)}
+          <a class="footer-link" href="${esc(clean(social.url))}" ${newTabAttrs(social.url)} aria-label="${esc(name)} (opens in a new tab)" title="${esc(name)}">
+            ${svgIcon(clean(social.icon))}
           </a>`;
       })
       .join("");
+    // Hide the empty row while no social link is set yet.
+    footer.hidden = linked.length === 0;
   }
 }
 
 /* ---------- 3 & 4. Project and game cards ---------- */
 function cardHTML(item, kind) {
-  const title = esc(item.title || "Untitled");
-  const tools = (item.tools || [])
+  const title = clean(item.title) || "Untitled";
+  const link = clean(item.link);
+  const linked = isLink(link);
+  const tools = (Array.isArray(item.tools) ? item.tools : [])
+    .map((tool) => clean(tool))
+    .filter(Boolean)
     .map((tool) => `<li>${esc(tool)}</li>`)
     .join("");
-  const defaultLabel = kind === "game" ? "Play / view game" : "View project";
-  const link = hasLink(item.link)
-    ? `<a class="card-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel || defaultLabel)} ${ARROW}</a>`
+  const defaultLabel = kind === "game" ? "Play the game" : "View project";
+  const isMail = link.toLowerCase().startsWith("mailto:");
+
+  // The image is also clickable, but hidden from keyboard users so each card
+  // has only one tab stop (the text link below).
+  const mediaBlock = linked
+    ? `<a class="card-media" href="${esc(link)}" ${newTabAttrs(link)} tabindex="-1" aria-hidden="true">${mediaHTML(item)}</a>`
+    : `<div class="card-media">${mediaHTML(item)}</div>`;
+
+  const linkBlock = linked
+    ? `<a class="card-link" href="${esc(link)}" ${newTabAttrs(link)}>${esc(clean(item.linkLabel) || defaultLabel)} ${ARROW}${isMail ? "" : NEW_TAB}</a>`
     : `<span class="card-link is-muted">Link coming soon</span>`;
 
   return `
     <article class="card reveal">
-      <div class="card-media">${mediaHTML(item, item.title || "")}</div>
+      ${mediaBlock}
       <div class="card-body">
-        <h3 class="card-title">${title}</h3>
-        <p class="card-desc">${esc(item.description || "")}</p>
+        ${badgesHTML(item)}
+        <h3 class="card-title">${esc(title)}</h3>
+        ${clean(item.description) ? `<p class="card-desc">${esc(clean(item.description))}</p>` : ""}
         ${tools ? `<ul class="tag-list" aria-label="Tools used">${tools}</ul>` : ""}
-        ${link}
+        ${linkBlock}
       </div>
     </article>`;
 }
@@ -247,7 +341,8 @@ function renderCards(selector, items, kind) {
   const grid = $(selector);
   if (!grid) return;
 
-  if (!items || items.length === 0) {
+  const list = Array.isArray(items) ? items : [];
+  if (list.length === 0) {
     // Friendly note when a list is still empty (for example, Games at the start).
     const note =
       kind === "game"
@@ -264,13 +359,14 @@ function renderCards(selector, items, kind) {
     grid.innerHTML = `
       <div class="empty-state reveal">
         <span class="empty-icon">${note.icon}</span>
+        <p class="soon-pill">Coming soon</p>
         <h3>${note.title}</h3>
         <p>${note.text}</p>
       </div>`;
     return;
   }
 
-  grid.innerHTML = items.map((item) => cardHTML(item, kind)).join("");
+  grid.innerHTML = list.map((item) => cardHTML(item, kind)).join("");
 }
 
 /* ---------- 5. Portfolio case studies ---------- */
@@ -278,49 +374,63 @@ function renderPortfolio() {
   const list = $("#portfolio-list");
   if (!list) return;
 
-  if (!CONFIG.portfolio || CONFIG.portfolio.length === 0) {
+  const items = Array.isArray(CONFIG.portfolio) ? CONFIG.portfolio : [];
+  if (items.length === 0) {
     list.innerHTML = `
       <div class="empty-state reveal">
         <span class="empty-icon">${svgIcon("link")}</span>
+        <p class="soon-pill">Coming soon</p>
         <h3>Portfolio coming soon</h3>
         <p>I am putting together a closer look at my best work.</p>
       </div>`;
     return;
   }
 
-  list.innerHTML = CONFIG.portfolio
+  list.innerHTML = items
     .map((item, index) => {
+      const title = clean(item.title) || "Untitled";
+      const link = clean(item.link);
+      const linked = isLink(link);
       const number = String(index + 1).padStart(2, "0");
-      const meta = [item.year, item.role].filter(Boolean).map(esc).join(" · ");
-      const builtWith = (item.builtWith || [])
+      const meta = [clean(item.year), clean(item.role)].filter(Boolean).map(esc).join(" · ");
+      const builtWith = (Array.isArray(item.builtWith) ? item.builtWith : [])
+        .map((tool) => clean(tool))
+        .filter(Boolean)
         .map((tool) => `<li>${esc(tool)}</li>`)
         .join("");
-      const link = hasLink(item.link)
-        ? `<a class="card-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">${esc(item.linkLabel || "View project")} ${ARROW}</a>`
+      const isMail = link.toLowerCase().startsWith("mailto:");
+
+      const mediaBlock = linked
+        ? `<a class="case-media" href="${esc(link)}" ${newTabAttrs(link)} tabindex="-1" aria-hidden="true">${mediaHTML(item)}</a>`
+        : `<div class="case-media">${mediaHTML(item)}</div>`;
+
+      const linkBlock = linked
+        ? `<a class="card-link" href="${esc(link)}" ${newTabAttrs(link)}>${esc(clean(item.linkLabel) || "View project")} ${ARROW}${isMail ? "" : NEW_TAB}</a>`
         : `<span class="card-link is-muted">Link coming soon</span>`;
 
       return `
         <article class="case-card reveal">
-          <div class="case-media">${mediaHTML(item, item.title || "")}</div>
+          ${mediaBlock}
           <div class="case-body">
+            ${badgesHTML(item)}
             <p class="case-meta"><span class="case-index">${number}</span>${meta ? `<span>${meta}</span>` : ""}</p>
-            <h3 class="case-title">${esc(item.title || "Untitled")}</h3>
-            ${item.summary ? `<p class="case-summary">${esc(item.summary)}</p>` : ""}
+            <h3 class="case-title">${esc(title)}</h3>
+            ${clean(item.summary) ? `<p class="case-summary">${esc(clean(item.summary))}</p>` : ""}
             <dl class="case-facts">
               <div>
                 <dt>What it is</dt>
-                <dd>${esc(item.what || "—")}</dd>
+                <dd>${esc(clean(item.what) || "—")}</dd>
               </div>
               <div>
                 <dt>What I did</dt>
-                <dd>${esc(item.did || "—")}</dd>
+                <dd>${esc(clean(item.did) || "—")}</dd>
               </div>
               <div>
                 <dt>Built with</dt>
                 <dd>${builtWith ? `<ul class="tag-list">${builtWith}</ul>` : "—"}</dd>
               </div>
             </dl>
-            ${link}
+            ${linkBlock}
           </div>
         </article>`;
     })
@@ -332,13 +442,13 @@ function renderContact() {
   const box = $("#contact-email");
   if (!box) return;
 
-  const email = CONFIG.email && CONFIG.email.trim() !== "" ? CONFIG.email.trim() : "";
-  if (!email) {
-    box.innerHTML = `<span class="btn btn-primary is-muted">Email coming soon</span>`;
+  const email = clean(CONFIG.email);
+  if (!isEmail(email)) {
+    box.innerHTML = `<span class="btn btn-primary is-muted" aria-disabled="true">Email coming soon</span>`;
     return;
   }
   box.innerHTML = `
-    <a class="btn btn-primary" href="mailto:${esc(email)}">
+    <a class="btn btn-primary" href="mailto:${esc(email)}" aria-label="Email Rui at ${esc(email)}">
       ${svgIcon("mail")} <span>${esc(email)}</span>
     </a>`;
 }
@@ -367,6 +477,7 @@ function setupAnimations() {
   }
 
   // Highlight the nav link for the section currently on screen.
+  const nav = $(".site-nav");
   const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute("href")))
@@ -374,12 +485,27 @@ function setupAnimations() {
 
   if (!("IntersectionObserver" in window) || sections.length === 0) return;
 
+  let currentId = "intro";
+
   const setActive = (id) => {
+    if (id === currentId) return;
+    currentId = id;
+
     navLinks.forEach((link) => {
       const isActive = link.getAttribute("href") === `#${id}`;
       link.classList.toggle("is-active", isActive);
-      if (isActive) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
+      if (isActive) {
+        link.setAttribute("aria-current", "location");
+        // On phones the nav scrolls sideways. Keep the active link visible.
+        if (nav && nav.scrollWidth > nav.clientWidth + 1) {
+          const navRect = nav.getBoundingClientRect();
+          const linkRect = link.getBoundingClientRect();
+          const target = nav.scrollLeft + (linkRect.left - navRect.left) - (nav.clientWidth - linkRect.width) / 2;
+          nav.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   };
 

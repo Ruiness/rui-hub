@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rui — Builder from the Philippines</title>
   <meta name="description" content="Rui's home on the web. Web apps, games, and open source projects built in the Philippines.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0b10">
   <meta property="og:title" content="Rui — Builder from the Philippines">
   <meta property="og:description" content="Web apps, games, and open source projects. One page for everything I make.">
@@ -13,7 +14,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#projects">Skip to projects</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===== Top bar: brand + section nav ===== -->
   <header class="site-header">
@@ -23,7 +24,7 @@
         <span class="brand-name">Rui</span>
       </a>
       <nav class="site-nav" aria-label="Sections">
-        <a href="#intro">Intro</a>
+        <a href="#intro" class="is-active" aria-current="location">Intro</a>
         <a href="#socials">Socials</a>
         <a href="#projects">Projects</a>
         <a href="#games">Games</a>
@@ -33,13 +34,13 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- ===== 1. INTRO ===== -->
-    <section id="intro" class="section hero">
+    <section id="intro" class="section hero" aria-labelledby="intro-title">
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Builder · Philippines 🇵🇭</p>
-          <h1 class="hero-title">Hi, I'm <span class="grad-text">Rui</span>.</h1>
+          <h1 id="intro-title" class="hero-title">Hi, I'm <span class="grad-text">Rui</span>.</h1>
           <p class="hero-tagline">
             I build web apps, games, and open source things — one project at a time.
           </p>
@@ -72,11 +73,11 @@
     </section>
 
     <!-- ===== 2. SOCIALS ===== -->
-    <section id="socials" class="section">
+    <section id="socials" class="section" aria-labelledby="socials-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="kicker">01 — Socials</p>
-          <h2>Find me online</h2>
+          <h2 id="socials-title">Find me online</h2>
           <p class="section-sub">Discord is the best place to catch me. The rest are listed here too.</p>
         </div>
         <!-- Cards are built from CONFIG.socials in app.js -->
@@ -85,11 +86,11 @@
     </section>
 
     <!-- ===== 3. PROJECTS ===== -->
-    <section id="projects" class="section">
+    <section id="projects" class="section" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="kicker">02 — Projects</p>
-          <h2>Things I've built</h2>
+          <h2 id="projects-title">Things I've built</h2>
           <p class="section-sub">Web apps and experiments. This grid grows every time I finish something new.</p>
         </div>
         <!-- Cards are built from CONFIG.projects in app.js -->
@@ -98,11 +99,11 @@
     </section>
 
     <!-- ===== 4. GAMES ===== -->
-    <section id="games" class="section">
+    <section id="games" class="section" aria-labelledby="games-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="kicker">03 — Games</p>
-          <h2>Games I'm making</h2>
+          <h2 id="games-title">Games I'm making</h2>
           <p class="section-sub">Small games, big ideas. Anything I ship will show up here.</p>
         </div>
         <!-- Cards are built from CONFIG.games in app.js. If the list is empty, a friendly note shows instead. -->
@@ -111,11 +112,11 @@
     </section>
 
     <!-- ===== 5. PORTFOLIO ===== -->
-    <section id="portfolio" class="section">
+    <section id="portfolio" class="section" aria-labelledby="portfolio-title">
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="kicker">04 — Portfolio</p>
-          <h2>My best work</h2>
+          <h2 id="portfolio-title">My best work</h2>
           <p class="section-sub">A closer look at the projects I'm proud of: what they are, what I did, and what they're built with.</p>
         </div>
         <!-- Case studies are built from CONFIG.portfolio in app.js -->
@@ -125,15 +126,15 @@
   </main>
 
   <!-- ===== 6. CONTACT / FOOTER ===== -->
-  <footer id="contact" class="section footer">
+  <footer id="contact" class="section footer" aria-labelledby="contact-title">
     <div class="container">
       <div class="footer-card" data-reveal>
         <p class="kicker">05 — Contact</p>
-        <h2>Let's build something together.</h2>
+        <h2 id="contact-title">Let's build something together.</h2>
         <p class="section-sub">Want to talk about a project, a game, or just say hello? My inbox is open.</p>
         <!-- Email button and social buttons are built from CONFIG in app.js -->
         <div id="contact-email" class="contact-email"></div>
-        <div id="footer-socials" class="footer-socials" aria-label="Social links"></div>
+        <nav id="footer-socials" class="footer-socials" aria-label="Social links"></nav>
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Rui · Built in the Philippines 🇵🇭</p>
