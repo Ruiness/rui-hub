@@ -5,10 +5,11 @@ My personal home on the web: socials, projects, games, and a small portfolio —
 This is a plain static site. No build step. No server. Just HTML, CSS, and JavaScript.
 
 ```
-index.html      → the page structure (sections and text)
-styles.css      → colors and look
-app.js          → ALL links, projects, games, and portfolio items (edit this!)
-assets/         → favicon and placeholder images
+index.html       → the page structure (sections and text)
+styles.css       → colors, fonts, layout, hero (colors live at the top)
+styles-cards.css → cards, portfolio, footer, and motion
+app.js           → ALL links, projects, games, and portfolio items (edit this!)
+assets/          → favicon and placeholder images
 ```
 
 ## How to edit the site
@@ -44,7 +45,7 @@ The intro text (your name and tagline) is plain text in `index.html`. Colors are
 
 ## Look and feel (optional tweaks)
 
-- **Colors, fonts, spacing** — all at the top of `styles.css` in `:root`.
+- **Colors, fonts, spacing** — shared ones are at the top of `styles.css` in `:root`. Card and case-study styling is in `styles-cards.css`.
 - **Font** — headings and body use "Bricolage Grotesque" from Google Fonts. To use only system fonts, delete the three font `<link>` tags in the `<head>` of `index.html`.
 - **Tools ticker** — the scrolling strip under the intro is decorative text in `index.html` (`<div class="ticker">`). Edit the words there or delete the block.
 - **Motion** — reveal on scroll, the slow ticker, the floating chips, and the hero card tilt all turn off for visitors who set "reduce motion" on their device.
