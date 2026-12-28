@@ -246,12 +246,12 @@ function badgesHTML(item) {
 }
 
 /* ---------- 2. Socials ---------- */
-function socialCardHTML(social) {
+function socialCardHTML(social, index) {
   const name = clean(social.name) || "Link";
   const handle = clean(social.handle);
   const url = clean(social.url);
   const isPrimary = social.primary === true;
-  const classes = `social-card${isPrimary ? " is-primary" : ""}`;
+  const classes = `social-card${isPrimary ? " is-primary" : ""} reveal`;
 
   const inner = `
           <span class="social-icon">${svgIcon(clean(social.icon))}</span>
@@ -263,13 +263,13 @@ function socialCardHTML(social) {
   // Real link → clickable card. Empty link → unclickable card marked "Coming soon".
   if (isLink(url)) {
     return `
-        <a class="${classes}" href="${esc(url)}" ${newTabAttrs(url)} aria-label="${esc(name)}: ${esc(handle || url)}${url.toLowerCase().startsWith("mailto:") ? "" : " (opens in a new tab)"}">
+        <a class="${classes}" style="--i:${index}" href="${esc(url)}" ${newTabAttrs(url)} aria-label="${esc(name)}: ${esc(handle || url)}${url.toLowerCase().startsWith("mailto:") ? "" : " (opens in a new tab)"}">
           ${inner}
           ${ARROW}
         </a>`;
   }
   return `
-        <div class="${classes} is-pending">
+        <div class="${classes} is-pending" style="--i:${index}">
           ${inner}
           <span class="soon-pill">Coming soon</span>
         </div>`;
@@ -282,7 +282,7 @@ function renderSocials() {
 
   const socials = Array.isArray(CONFIG.socials) ? CONFIG.socials : [];
 
-  grid.innerHTML = socials.map(socialCardHTML).join("");
+  grid.innerHTML = socials.map((social, index) => socialCardHTML(social, index)).join("");
 
   // Footer: small round buttons, only for socials with a real link.
   if (footer) {
@@ -302,7 +302,7 @@ function renderSocials() {
 }
 
 /* ---------- 3 & 4. Project and game cards ---------- */
-function cardHTML(item, kind) {
+function cardHTML(item, kind, index = 0) {
   const title = clean(item.title) || "Untitled";
   const link = clean(item.link);
   const linked = isLink(link);
@@ -325,7 +325,7 @@ function cardHTML(item, kind) {
     : `<span class="card-link is-muted">Link coming soon</span>`;
 
   return `
-    <article class="card reveal">
+    <article class="card reveal" style="--i:${index}">
       ${mediaBlock}
       <div class="card-body">
         ${badgesHTML(item)}
@@ -366,7 +366,7 @@ function renderCards(selector, items, kind) {
     return;
   }
 
-  grid.innerHTML = list.map((item) => cardHTML(item, kind)).join("");
+  grid.innerHTML = list.map((item, index) => cardHTML(item, kind, index)).join("");
 }
 
 /* ---------- 5. Portfolio case studies ---------- */
@@ -409,7 +409,7 @@ function renderPortfolio() {
         : `<span class="card-link is-muted">Link coming soon</span>`;
 
       return `
-        <article class="case-card reveal">
+        <article class="case-card reveal" style="--i:${index}">
           ${mediaBlock}
           <div class="case-body">
             ${badgesHTML(item)}
@@ -522,6 +522,57 @@ function setupAnimations() {
   sections.forEach((section) => spyObserver.observe(section));
 }
 
+/* ---------- Header shadow + scroll progress bar ---------- */
+function setupScrollChrome() {
+  const header = $("#site-header");
+  const progress = $("#scroll-progress");
+  if (!header && !progress) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 10);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      progress.style.transform = `scaleX(${p})`;
+    }
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  };
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  update();
+}
+
+/* ---------- Small 3D tilt on the hero card (desktop mouse only) ---------- */
+function setupHeroTilt() {
+  const stage = $("#hero-stage");
+  const tilt = $("#hero-tilt");
+  if (!stage || !tilt) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const MAX = 6; // degrees
+  stage.addEventListener("pointermove", (event) => {
+    const rect = stage.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    tilt.style.setProperty("--ry", `${(x * MAX * 2).toFixed(2)}deg`);
+    tilt.style.setProperty("--rx", `${(-y * MAX * 2).toFixed(2)}deg`);
+  });
+  stage.addEventListener("pointerleave", () => {
+    tilt.style.setProperty("--rx", "0deg");
+    tilt.style.setProperty("--ry", "0deg");
+  });
+}
+
 /* ---------- Start ---------- */
 function init() {
   renderSocials();
@@ -534,6 +585,8 @@ function init() {
   if (year) year.textContent = new Date().getFullYear();
 
   setupAnimations();
+  setupScrollChrome();
+  setupHeroTilt();
 }
 
 document.addEventListener("DOMContentLoaded", init);
