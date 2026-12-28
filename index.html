@@ -7,10 +7,27 @@
   <meta name="description" content="Rui's home on the web. Web apps, games, and open source projects built in the Philippines.">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#07080d">
-  <meta property="og:title" content="Rui — Builder from the Philippines">
-  <meta property="og:description" content="Web apps, games, and open source projects. One page for everything I make.">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://rui-hub.vercel.app/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Link previews. Replace https://rui-hub.vercel.app with your real site
+       address in these tags and in CONFIG.siteUrl in app.js. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rui Hub">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Rui — Builder from the Philippines">
+  <meta property="og:description" content="Web apps, games, and open source projects built in the Philippines. One page for everything I make.">
+  <meta property="og:url" content="https://rui-hub.vercel.app/">
+  <meta property="og:image" content="https://rui-hub.vercel.app/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rui — Builder from the Philippines. Web apps, games, and open source.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rui — Builder from the Philippines">
+  <meta name="twitter:description" content="Web apps, games, and open source projects built in the Philippines. One page for everything I make.">
+  <meta name="twitter:image" content="https://rui-hub.vercel.app/assets/share.png">
+  <meta name="twitter:image:alt" content="Rui — Builder from the Philippines. Web apps, games, and open source.">
 
   <!-- Display font: Bricolage Grotesque. If it cannot load, the page falls back to system fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +38,13 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Shown only in demo mode (?demo=1). -->
+  <div class="demo-banner" id="demo-banner" hidden>
+    <span class="demo-dot" aria-hidden="true"></span>
+    <span>Demo preview · sample content</span>
+    <a href="./">Back to the normal page</a>
+  </div>
 
   <!-- Decorative background: soft drifting color orbs -->
   <div class="ambient" aria-hidden="true">
@@ -177,7 +201,11 @@
       </div>
       <div class="footer-bottom">
         <p>© <span id="year">2026</span> Rui · Built in the Philippines 🇵🇭</p>
-        <a href="#intro" class="back-top">Back to top ↑</a>
+        <div class="footer-links">
+          <!-- Shown only while CONFIG still has empty spots. -->
+          <a href="?demo=1" class="demo-link" id="demo-link" hidden>Preview with sample content</a>
+          <a href="#intro" class="back-top">Back to top ↑</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -189,6 +217,8 @@
     <p class="noscript">Please turn on JavaScript to see my socials, projects, and games.</p>
   </noscript>
 
+  <script src="icons.js" defer></script>
+  <script src="demo.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

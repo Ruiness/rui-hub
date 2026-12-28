@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Source for assets/share.png (1200x630 link preview image).
+       Open this file in a browser at 1200x630 and take a screenshot to re-make it. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 40px;
+      padding: 62px 70px;
+      background: #07080d;
+      color: #f2f4fa;
+      font-family: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, Arial, sans-serif;
+    }
+    /* Two flat shapes for depth (kept flat so the PNG stays small). */
+    .blob-a, .blob-b { position: absolute; border-radius: 50%; }
+    .blob-a { width: 520px; height: 520px; top: -190px; right: -140px; background: #15122b; }
+    .blob-b { width: 440px; height: 440px; bottom: -220px; left: -120px; background: #0e1a1c; }
+    .left, .right { position: relative; z-index: 1; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 20px;
+      border: 2px solid #2c3047;
+      border-radius: 999px;
+      background: #10121c;
+      font-size: 21px;
+      font-weight: 500;
+      color: #d6dbea;
+    }
+    .dot { width: 11px; height: 11px; border-radius: 50%; background: #3ee6b0; }
+    .hi {
+      margin-top: 26px;
+      font-size: 66px;
+      line-height: 1;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      color: #e6e9f4;
+    }
+    .name {
+      margin-top: 4px;
+      font-size: 188px;
+      line-height: 0.84;
+      font-weight: 800;
+      letter-spacing: -0.065em;
+      background: linear-gradient(100deg, #a78bfa 0 38%, #6ea8ff 38% 70%, #3ee6b0 70% 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tagline {
+      margin-top: 26px;
+      font-size: 29px;
+      line-height: 1.35;
+      color: #a3aabd;
+      max-width: 24ch;
+    }
+    .row { display: flex; gap: 12px; margin-top: 26px; }
+    .chip {
+      padding: 11px 18px;
+      border: 2px solid #2c3047;
+      border-radius: 999px;
+      background: #10121c;
+      font-size: 20px;
+      font-weight: 600;
+      color: #e4e8f3;
+    }
+    /* Right: flat window card, same look as the hero card */
+    .card {
+      position: relative;
+      justify-self: end;
+      width: 372px;
+      padding: 0 30px 36px;
+      border: 2px solid #2c3047;
+      border-radius: 34px;
+      background: #10121c;
+      text-align: center;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 -30px 30px;
+      padding: 18px 24px;
+      border-bottom: 2px solid #1e2233;
+      border-radius: 32px 32px 0 0;
+      background: #141724;
+    }
+    .bar i { width: 13px; height: 13px; border-radius: 50%; background: #ff6b6b; }
+    .bar i:nth-child(2) { background: #ffbf5a; }
+    .bar i:nth-child(3) { background: #3ee6b0; }
+    .bar span {
+      margin-left: auto;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 15px;
+      color: #a3aabd;
+    }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 22px;
+      border-radius: 42px;
+      background: linear-gradient(135deg, #a78bfa 0 50%, #3ee6b0 50% 100%);
+      color: #06070c;
+      font-size: 86px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      transform: rotate(-4deg);
+    }
+    .card-name { font-size: 44px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+    .card-role {
+      margin-top: 7px;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #a3aabd;
+    }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 26px;
+      padding: 10px 18px;
+      border: 2px solid #2c3047;
+      border-radius: 999px;
+      background: #0a0c14;
+      font-size: 18px;
+      font-weight: 500;
+      color: #d6dbea;
+    }
+    .status b { width: 10px; height: 10px; border-radius: 50%; background: #3ee6b0; }
+  </style>
+</head>
+<body>
+  <span class="blob-a"></span>
+  <span class="blob-b"></span>
+  <div class="left">
+    <div class="pill"><span class="dot"></span> Builder · Philippines</div>
+    <div class="hi">Hi, I'm</div>
+    <div class="name">Rui.</div>
+    <div class="tagline">Web apps, games, and open source.</div>
+    <div class="row">
+      <span class="chip">HTML · CSS · JS</span>
+      <span class="chip">Game dev</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="card">
+      <div class="bar"><i></i><i></i><i></i><span>~/rui/profile</span></div>
+      <div class="avatar">R</div>
+      <div class="card-name">Rui</div>
+      <div class="card-role">Builder · Philippines</div>
+      <div class="status"><b></b> Building something new</div>
+    </div>
+  </div>
+</body>
+</html>
