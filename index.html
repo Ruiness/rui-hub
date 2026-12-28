@@ -6,18 +6,31 @@
   <title>Rui — Builder from the Philippines</title>
   <meta name="description" content="Rui's home on the web. Web apps, games, and open source projects built in the Philippines.">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a0b10">
+  <meta name="theme-color" content="#07080d">
   <meta property="og:title" content="Rui — Builder from the Philippines">
   <meta property="og:description" content="Web apps, games, and open source projects. One page for everything I make.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Display font: Bricolage Grotesque. If it cannot load, the page falls back to system fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===== Top bar: brand + section nav ===== -->
-  <header class="site-header">
+  <!-- Decorative background: soft drifting color orbs -->
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ===== Top bar: brand + section nav + scroll progress ===== -->
+  <header class="site-header" id="site-header">
     <div class="header-inner">
       <a class="brand" href="#intro" aria-label="Rui — back to top">
         <span class="brand-mark" aria-hidden="true">R</span>
@@ -32,6 +45,7 @@
         <a href="#contact">Contact</a>
       </nav>
     </div>
+    <span class="scroll-progress" id="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="main">
@@ -40,7 +54,10 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Builder · Philippines 🇵🇭</p>
-          <h1 id="intro-title" class="hero-title">Hi, I'm <span class="grad-text">Rui</span>.</h1>
+          <h1 id="intro-title" class="hero-title">
+            <span class="hero-hi">Hi, I'm</span>
+            <span class="hero-name grad-text">Rui.</span>
+          </h1>
           <p class="hero-tagline">
             I build web apps, games, and open source things — one project at a time.
           </p>
@@ -55,22 +72,44 @@
           </ul>
         </div>
 
-        <!-- Decorative profile card -->
-        <div class="hero-card" aria-hidden="true">
-          <div class="hero-card-glow"></div>
-          <div class="hero-avatar">R</div>
-          <div class="hero-card-lines">
-            <span class="line line-1"></span>
-            <span class="line line-2"></span>
+        <!-- Decorative profile card. Tilts a little with the mouse on desktop. -->
+        <div class="hero-stage" id="hero-stage" aria-hidden="true">
+          <div class="hero-tilt" id="hero-tilt">
+            <div class="hero-card">
+              <div class="hero-card-top">
+                <span class="win-dots"><i></i><i></i><i></i></span>
+                <span class="hero-card-path">~/rui/profile</span>
+              </div>
+              <div class="hero-avatar">R</div>
+              <p class="hero-card-name">Rui</p>
+              <p class="hero-card-role">Builder · Philippines</p>
+              <div class="hero-card-lines">
+                <span class="line line-1"></span>
+                <span class="line line-2"></span>
+                <span class="line line-3"></span>
+              </div>
+              <div class="hero-status">
+                <span class="pulse"></span> Building something new
+              </div>
+              <span class="float-chip chip-1">⚡ HTML · CSS · JS</span>
+              <span class="float-chip chip-2">🎮 Game dev</span>
+            </div>
           </div>
-          <div class="hero-status">
-            <span class="pulse"></span> Building something new
-          </div>
-          <span class="float-chip chip-1">⚡ HTML · CSS · JS</span>
-          <span class="float-chip chip-2">🎮 Game dev</span>
         </div>
       </div>
     </section>
+
+    <!-- Tools ticker. Purely decorative, so screen readers skip it. -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <ul class="ticker-group">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web apps</li><li>Games</li><li>Open source</li><li>UI design</li><li>GitHub</li><li>Vercel</li>
+        </ul>
+        <ul class="ticker-group">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web apps</li><li>Games</li><li>Open source</li><li>UI design</li><li>GitHub</li><li>Vercel</li>
+        </ul>
+      </div>
+    </div>
 
     <!-- ===== 2. SOCIALS ===== -->
     <section id="socials" class="section" aria-labelledby="socials-title">
@@ -130,7 +169,7 @@
     <div class="container">
       <div class="footer-card" data-reveal>
         <p class="kicker">05 — Contact</p>
-        <h2 id="contact-title">Let's build something together.</h2>
+        <h2 id="contact-title">Let's build <span class="grad-text">something</span> together.</h2>
         <p class="section-sub">Want to talk about a project, a game, or just say hello? My inbox is open.</p>
         <!-- Email button and social buttons are built from CONFIG in app.js -->
         <div id="contact-email" class="contact-email"></div>
@@ -144,6 +183,9 @@
   </footer>
 
   <noscript>
+    <style>
+      .reveal, [data-reveal] { opacity: 1 !important; transform: none !important; }
+    </style>
     <p class="noscript">Please turn on JavaScript to see my socials, projects, and games.</p>
   </noscript>
 
