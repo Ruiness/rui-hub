@@ -444,7 +444,8 @@ function renderContact() {
 
   const email = clean(CONFIG.email);
   if (!isEmail(email)) {
-    box.innerHTML = `<span class="btn btn-primary is-muted" aria-disabled="true">Email coming soon</span>`;
+    // Quiet, non-clickable placeholder: no gradient, no hover lift.
+    box.innerHTML = `<span class="btn is-muted" aria-disabled="true">Email coming soon</span>`;
     return;
   }
   box.innerHTML = `
