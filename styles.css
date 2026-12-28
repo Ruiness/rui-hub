@@ -355,16 +355,29 @@ a {
 
 .btn.is-muted,
 .card-link.is-muted {
-  opacity: 0.6;
   cursor: default;
   box-shadow: none;
   transform: none;
+}
+
+/* Quiet, clearly non-clickable placeholder (for example "Email coming soon"). */
+.btn.is-muted {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
 }
 
 .btn.is-muted:hover,
 .btn.is-muted:active {
   transform: none;
   box-shadow: none;
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line-strong);
+  color: var(--muted);
+}
+
+.card-link.is-muted {
+  opacity: 0.6;
 }
 
 .hero-stats {
@@ -853,8 +866,13 @@ a {
 
 .case-media {
   display: block;
-  aspect-ratio: 16 / 11;
-  min-height: 100%;
+  /* Stay inside the grid column: width 100% + min-width 0 stops the
+     aspect-ratio box from pushing the column wider than its track. */
+  width: 100%;
+  min-width: 0;
+  /* On desktop the panel takes its height from the grid row. The artwork
+     inside fills the panel and is cropped by overflow: hidden. */
+  height: 100%;
   background: #12141f;
   border-right: 1px solid var(--line);
   overflow: hidden;
@@ -1060,6 +1078,7 @@ a {
   }
 
   .case-media {
+    height: auto;
     aspect-ratio: 16 / 9;
     border-right: 0;
     border-bottom: 1px solid var(--line);
